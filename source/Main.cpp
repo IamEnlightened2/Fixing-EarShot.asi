@@ -1379,24 +1379,9 @@ char __fastcall HookedFireProjectile(
 // Custom thunders
 void __fastcall HookedCAEWeatherAudioEntity__AddAudioEvent(CAEWeatherAudioEntity* ts, void*, int AudioEvent)
 {
-	LOG("event: %d", AudioEvent);
-	if (ts && AudioEvent == 141) {
-		if (!g_Buffers.ThunderBuffs.empty())
-		{
-			RandomIntegers rnd(g_Buffers.ThunderBuffs.size());
-
-			int index = rnd.next();
-			ALuint buffer = g_Buffers.ThunderBuffs[index];
-
-			if (AudioManager.PlayAmbienceBuffer(buffer, cameraposition, false, true))
-			{
-				LOG("playing thunder sound");
+	
 				return;
-			}
-		}
-	}
-	LOG("fallback");
-	CallMethod<0x506800, CAEWeatherAudioEntity*, int>(ts, AudioEvent);
+
 }
 
 // tank cannon fire sound (the explosion func hook)
@@ -2989,7 +2974,7 @@ void __fastcall CAudioEngine__ReportCollision(CAudioEngine* eng, int, CEntity* e
 			auto it = g_Buffers.grenadeBounceBufferPerSurface.find(surfaceType);
 			if (it == g_Buffers.grenadeBounceBufferPerSurface.end() || it->second.empty())
 			{
-				// No buffer for this surface — try "default" as explicit fallback
+				// No buffer for this surface Â— try "default" as explicit fallback
 				it = g_Buffers.grenadeBounceBufferPerSurface.find("default");
 			}
 
