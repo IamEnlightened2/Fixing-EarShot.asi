@@ -46,7 +46,7 @@ jobs:
       - name: Build plugin-sdk
         working-directory: ${{ github.workspace }}\plugin-sdk
         run: |
-          msbuild plugin.sln ^
+          msbuild plugin.slnx ^
             /p:Configuration=Release ^
             /p:Platform="Mixed Platforms" ^
             /target:plugin_sa ^
