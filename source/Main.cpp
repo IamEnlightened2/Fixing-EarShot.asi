@@ -3342,6 +3342,7 @@ public:
 
 		Events::vehicleDtorEvent += [](CVehicle* veh)
 			{
+				return;
 				// remove siren sounds for the car that suddenly disappeared (became null)
 				for (int i = 0; i < 3; i++) {
 					auto& source = AudioManager.m_apSirens[veh][i];
