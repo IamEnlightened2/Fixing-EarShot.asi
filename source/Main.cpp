@@ -2068,6 +2068,7 @@ void __fastcall CAEWeaponAudioEntity__PlayFlameThrowerSounds(
 	subhook_install(subhookCAEWeaponAudioEntity__PlayFlameThrowerSounds);
 	LOG("Flamethrower SFX1: %d, SFX2: %d", sfx1, sfx2);
 
+	    CPed* ped = ts->m_pPed;
 		if (!ped || !ped->GetWeapon()) return;
 	eWeaponType weaponType = ped->GetWeapon()->m_eWeaponType;
 	if (sfx1 == 83) {
