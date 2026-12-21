@@ -923,7 +923,7 @@ void __fastcall HookedCAEFireAudioEntity__AddAudioEvent(CAEFireAudioEntity* ts, 
 void __fastcall PlayMinigunBarrelStopSound(CAEWeaponAudioEntity* ts, int, CPed* ped)
 {
 	// play the stop sound ONCE
-	if (ped)
+	if (ped && ped->GetWeapon())
 	{
 		eWeaponType weaponType = ped->GetWeapon()->m_eWeaponType;
 		bool foundSound = AudioManager.findWeapon(&weaponType, eModelID(-1), "minigun_barrelspinend", ped, false);
@@ -1011,6 +1011,7 @@ char __fastcall CAEPedAudioEntity__HandlePedJacked(CAEPedAudioEntity* ts, void*,
 		subhook_install(subhookCAEPedAudioEntity__HandlePedJacked);
 		return returnvalue;
 	}
+	return char (-1);
 }
 
 // footsteps
@@ -1622,6 +1623,7 @@ void __fastcall PlayChainsawEvent(CAEWeaponAudioEntity* ts, int, CPed* ped, int 
 			{
 				AudioManager.m_apChainsawSounds[ped][0] = inst;
 			}
+			}
 			break;
 	case AE_WEAPON_CHAINSAW_STATE_ACTIVE:
 		if (AudioManager.m_apChainsawSounds[ped][1] == nullptr)
@@ -1661,7 +1663,7 @@ void __fastcall PlayChainsawEvent(CAEWeaponAudioEntity* ts, int, CPed* ped, int 
 			{
 				opts.readPitchFromFile = gPitches.chainsawCutting.has_value();
 				opts.readPitch = *gPitches.chainsawCutting;
-			}
+			}	
 			opts.pos = ped->GetPosition();
 			opts.looping = true;
 			opts.isChainsawSound = true;
@@ -1682,7 +1684,7 @@ void __fastcall PlayChainsawEvent(CAEWeaponAudioEntity* ts, int, CPed* ped, int 
 			}
 		}
 		break;
-		}
+		
 	}
 	LOG("chainsaw sound state: %s", SoundStateToStr(ts->m_nChainsawSoundState).c_str());
 	LOG("Chainsaw event: %d | state: %d | time: %u",
@@ -2066,8 +2068,8 @@ void __fastcall CAEWeaponAudioEntity__PlayFlameThrowerSounds(
 	subhook_install(subhookCAEWeaponAudioEntity__PlayFlameThrowerSounds);
 	LOG("Flamethrower SFX1: %d, SFX2: %d", sfx1, sfx2);
 
-	CPed* ped = ts->m_pPed;
-	eWeaponType weaponType = ped ? ped->GetWeapon()->m_eWeaponType : WEAPONTYPE_UNARMED;
+		if (!ped || !ped->GetWeapon()) return;
+	eWeaponType weaponType = ped->GetWeapon()->m_eWeaponType;
 	if (sfx1 == 83) {
 		if (AudioManager.m_apFlamethrowerSounds[ped][2] == nullptr) {
 			SoundInstanceSettings opts{};
@@ -2396,6 +2398,7 @@ void __fastcall CAEWeaponAudioEntity__PlayGunSounds(
 		volumeChange,
 		speed1,
 		speed2);
+		if (!ts->m_pPed || !ts->m_pPed->GetWeapon()) return;
 	if (AudioManager.m_apMinigunSound[ts->m_pPed][0] == nullptr) {
 		SoundInstanceSettings opts{};
 		opts.airAbsorption = gAttenuationSettings.minigunShoot.airAbsorption; // 1.0f
@@ -3113,6 +3116,7 @@ public:
 										alSourceStop(inst->source);
 										alDeleteSources(1, &inst->source);
 										inst->source = 0;
+										continue;
 									}
 								}
 
@@ -3260,6 +3264,7 @@ public:
 
 		Events::vehicleRenderEvent += [](CVehicle* veh)
 			{
+				return;
 				auto& inst = AudioManager.m_apSirens[veh][2];
 				int modelId = veh->m_nModelIndex;
 				float m_fVelocityChange = 0.0f;
