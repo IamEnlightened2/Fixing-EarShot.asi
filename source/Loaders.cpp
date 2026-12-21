@@ -950,20 +950,20 @@ void Loaders::InstallHooks()
 	subhook_install(subhookCAudioEngine__ReportBulletHit);
 	subhook_install(subhookCAEPedAudioEntity__AddAudioEvent);
 	subhook_install(subhookCExplosion__AddExplosion);
-	subhook_install(subhookCAudioEngine__ReportFrontEndAudioEvent);
-	subhook_install(subhookCAudioEngine__ReportWeaponEvent);
+	//subhook_install(subhookCAudioEngine__ReportFrontEndAudioEvent);
+	//subhook_install(subhookCAudioEngine__ReportWeaponEvent);
 	subhook_install(subhookCAEWeaponAudioEntity__PlayFlameThrowerSounds);
 	subhook_install(subhookCAEWeaponAudioEntity__PlayFlameThrowerIdleGasLoop);
 	subhook_install(subhookCAEWeaponAudioEntity__StopFlameThrowerIdleGasLoop);
-	subhook_install(subhookCAESound__StopSoundAndForget);
+	//subhook_install(subhookCAESound__StopSoundAndForget);
 	subhook_install(subhookMainWndProc);
-	subhook_install(subhookCAudioEngine__ReportCollision);
+	//subhook_install(subhookCAudioEngine__ReportCollision);
 #if 0
 	subhook_install(subhookPlaySoundHook);
 #endif
 
-	//patch::RedirectCall({ 0x504D11, 0x504CD2 }, PlayMinigunBarrelStopSound);
-	patch::RedirectCall(0x72BB37, HookedCAEWeatherAudioEntity__AddAudioEvent);
+	patch::RedirectCall({ 0x504D11, 0x504CD2 }, PlayMinigunBarrelStopSound);
+	//patch::RedirectCall(0x72BB37, HookedCAEWeatherAudioEntity__AddAudioEvent);
 	patch::RedirectCall(0x504BD4, StopFlamethrowerFireSound);
 	patch::RedirectCall(0x504C4D, StopSpraycanSound);
 	patch::RedirectCall(0x504C71, StopFireExtinguisherSound);
@@ -976,23 +976,23 @@ void Loaders::InstallHooks()
 						  0x5043B5, 0x50443E, 0x503AE0, 0x503A36, 
 						  0x504B3E }, CAESound__Dummy);
 
-	patch::RedirectCall({ 0x4F9E2E, 0x4F9D61 }, CAESound__DummyVeh);
+	//patch::RedirectCall({ 0x4F9E2E, 0x4F9D61 }, CAESound__DummyVeh);
 	//patch::RedirectCall({ 0x4F9E79, 0x4F9DA4 }, CAESound__StopSirenSound);
-	patch::RedirectCall(0x500366, CAEVehicleAudioEntity__PlayHornOrSiren);
+	//patch::RedirectCall(0x500366, CAEVehicleAudioEntity__PlayHornOrSiren);
 	//patch::RedirectCall({ 0x4F9C23, 0x4F9AD0, 0x4F9E2E, 0x4F9D1A, 0x4F9D6 }, CAESound__DummyVeh);
 	patch::RedirectCall(0x50493D, CAEWeaponAudioEntity__PlayGunSounds);
 	patch::RedirectCall({ 0x504CEC, 0x504D22 }, StopMinigunSounds);
 	patch::RedirectCall(0x504D8F, StopChainsawSounds);
 	patch::RedirectCall(0x4E6A67, PlayChainsawEvent);
 	// to mute original sounds if a replacement for it is present
-	patch::RedirectCall(0x4F041A, CAESound__CalculateVolume);
+	//patch::RedirectCall(0x4F041A, CAESound__CalculateVolume);
 
 	patch::RedirectCall(0x4E2C5F, CAEPedAudioEntity__HandleLandingEvent);
 
 	patch::RedirectCall(0x50523A, CAEWeaponAudioEntity__PlayGoggleSound);
 	patch::RedirectCall(0x5051ED, CAEWeaponAudioEntity__PlayCameraSound);
 	patch::RedirectCall(0x5E604E, CPed__RemoveGogglesModel);
-	patch::RedirectCall(0x4DCF4B, CAESoundManager__CancelSoundsOwnedByAudioEntity);
+	//patch::RedirectCall(0x4DCF4B, CAESoundManager__CancelSoundsOwnedByAudioEntity);
 	//patch::RedirectCall({ 0x4DBD5A, 0x4DBC68 }, CAECollisionAudioEntity__PlayOneShotCollisionSound);
 	//patch::RedirectCall(0x4E6A4C, CWeaponAudio__PlayStealthEvent);
 	//patch::RedirectCall({ 0x61F1C9, 0x61F288, 0x61F2C3, 0x61EF0B, 0x61EF49, 0x61F0D8, 0x61F114 }, IKChainManager_c__PointArm);
