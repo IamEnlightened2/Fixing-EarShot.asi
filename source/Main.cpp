@@ -1207,6 +1207,7 @@ void __fastcall HookedCAEPedAudioEntity__AddAudioEvent(CAEPedAudioEntity* ts, vo
 void __fastcall HookedCAudioEngine__ReportWeaponEvent(CAudioEngine* engine, void*,
 	int32_t audioEvent, eWeaponType weaponType, CPhysical* physical)
 {
+	return;
 	float gameVol = AEAudioHardware.m_fEffectMasterScalingFactor;
 	float fader = AEAudioHardware.m_fEffectsFaderScalingFactor;
 	gameVol *= fader;
